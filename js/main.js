@@ -46,20 +46,45 @@
     return `${base}${base.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(text)}`;
   };
 
+  /* Every item is a list of slides; the "Давай поиграем" set has a main slide plus one slide per small work. */
+  const pager = $('#work-dialog-pager');
+  let slides = [], current = 0, seriesName = '';
+
+  const showSlide = i => {
+    current = (i + slides.length) % slides.length;
+    const s = slides[current];
+    dImage.src = s.img;
+    dImage.alt = s.alt;
+    $('#work-dialog-title').textContent = s.title;
+    $('#work-dialog-size').textContent = s.size;
+    $('#work-dialog-price').textContent = s.price;
+    $('#work-dialog-material').textContent = s.material;
+    dContact.href = contactUrl(s.title, seriesName);
+    $('#work-dialog-count').textContent = `${current + 1} / ${slides.length}`;
+  };
+
   const openWork = item => {
-    const title = $('.caption__title', item).textContent;
-    const series = $('.series__title', item.closest('.series')).textContent;
     const img = $('img', item);
-    dImage.src = img.src;
-    dImage.alt = img.alt;
-    $('#work-dialog-title').textContent = title;
-    $('#work-dialog-series').textContent = `Серия «${series}»`;
-    $('#work-dialog-size').textContent = item.dataset.size;
-    $('#work-dialog-price').textContent = $('.caption__price', item).textContent;
-    dContact.href = contactUrl(title, series);
+    const material = item.dataset.material || 'Холст, масло';
+    seriesName = $('.series__title', item.closest('.series')).textContent;
+    slides = [{ img: img.src, alt: img.alt, title: $('.caption__title', item).textContent, size: item.dataset.size,
+      price: $('.caption__price', item).textContent, material }];
+    $$('.set li', item).forEach(li => slides.push({ img: new URL(li.dataset.img, document.baseURI).href, alt: li.dataset.title,
+      title: li.dataset.title, size: li.dataset.size, price: li.dataset.price, material: li.dataset.material }));
+    pager.hidden = slides.length < 2;
+    $('#work-dialog-series').textContent = `Серия «${seriesName}»`;
+    showSlide(0);
     dialog.showModal();
     goal('work_open');
   };
+
+  $('#work-dialog-prev').addEventListener('click', () => showSlide(current - 1));
+  $('#work-dialog-next').addEventListener('click', () => showSlide(current + 1));
+  dialog.addEventListener('keydown', e => {
+    if (slides.length < 2) return;
+    if (e.key === 'ArrowLeft') showSlide(current - 1);
+    if (e.key === 'ArrowRight') showSlide(current + 1);
+  });
 
   $$('.item').forEach(item => {
     const open = () => openWork(item);

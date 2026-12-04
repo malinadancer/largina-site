@@ -97,6 +97,11 @@ p,li{text-wrap:pretty}
 .dialog::backdrop{background:rgba(0,0,0,.62)}
 .dialog[open]{animation:dialog-in .3s ease}
 .dialog__layout{display:grid;grid-template-columns:1fr 1fr}
+.dialog__media{position:relative;display:flex;background:var(--grey)}
+.dialog__pager{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--paper)}
+.dialog__pager[hidden]{display:none}
+.dialog__pager button{min-width:48px;min-height:44px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:1.2rem;cursor:pointer;transition:background .3s,color .3s}
+.dialog__pager button:hover{background:var(--black);color:var(--paper)}
 .dialog__image{width:100%;height:100%;max-height:92svh;object-fit:contain;background:var(--grey);cursor:zoom-in}
 .dialog__info{display:grid;gap:26px;align-content:center;padding:clamp(28px,4vw,56px)}
 .dialog__title{font-size:clamp(1.8rem,3vw,2.6rem);font-style:italic}

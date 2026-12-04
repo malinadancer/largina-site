@@ -328,7 +328,7 @@
     <article class="series" aria-labelledby="s-toys">
       <header class="series__head reveal">
         <h2 class="series__title" id="s-toys">У&nbsp;всех свои игрушки</h2>
-        <p class="series__count">6 работ</p>
+        <p class="series__count">9 работ</p>
       </header>
       <div class="work work--right reveal">
         <div class="item" style="--ar: 1.021" data-size="70&nbsp;×&nbsp;70&nbsp;см">
@@ -337,7 +337,7 @@
           </div>
           <div class="caption">
             <span class="caption__title">У&nbsp;всех свои игрушки №1</span>
-            <span class="caption__price">75&nbsp;000&nbsp;₽</span>
+            <span class="caption__price">60&nbsp;000&nbsp;₽</span>
             <button class="link-button" type="button">Ознакомиться с&nbsp;картиной</button>
           </div>
         </div>
@@ -349,7 +349,7 @@
           </div>
           <div class="caption">
             <span class="caption__title">У&nbsp;всех свои игрушки №4</span>
-            <span class="caption__price">75&nbsp;000&nbsp;₽</span>
+            <span class="caption__price">60&nbsp;000&nbsp;₽</span>
             <button class="link-button" type="button">Ознакомиться с&nbsp;картиной</button>
           </div>
         </div>
@@ -361,7 +361,7 @@
           </div>
           <div class="caption">
             <span class="caption__title">У&nbsp;всех свои игрушки №3</span>
-            <span class="caption__price">75&nbsp;000&nbsp;₽</span>
+            <span class="caption__price">60&nbsp;000&nbsp;₽</span>
             <button class="link-button" type="button">Ознакомиться с&nbsp;картиной</button>
           </div>
         </div>
@@ -373,31 +373,37 @@
           </div>
           <div class="caption">
             <span class="caption__title">У&nbsp;всех свои игрушки №2</span>
-            <span class="caption__price">75&nbsp;000&nbsp;₽</span>
+            <span class="caption__price">60&nbsp;000&nbsp;₽</span>
             <button class="link-button" type="button">Ознакомиться с&nbsp;картиной</button>
           </div>
         </div>
       </div>
       <div class="work work--right reveal">
-        <div class="item" style="--ar: 0.993" data-size="70&nbsp;×&nbsp;70&nbsp;см">
-          <div class="frame" role="button" tabindex="0" aria-label="Открыть картину">
+        <div class="item" style="--ar: 0.993" data-size="4&nbsp;работы,&nbsp;35&nbsp;×&nbsp;35&nbsp;см&nbsp;каждая" data-material="Лён, масло">
+          <div class="frame" role="button" tabindex="0" aria-label="Открыть картины">
             <img src="assets/img/works/toys-05.jpg" width="1788" height="1800" alt="Картина из серии «У всех свои игрушки»" loading="lazy" decoding="async">
           </div>
           <div class="caption">
-            <span class="caption__title">У&nbsp;всех свои игрушки №5</span>
-            <span class="caption__price">75&nbsp;000&nbsp;₽</span>
-            <button class="link-button" type="button">Ознакомиться с&nbsp;картиной</button>
+            <span class="caption__title">Давай поиграем</span>
+            <span class="caption__price">20&nbsp;000&nbsp;₽&nbsp;каждая</span>
+            <button class="link-button" type="button">Ознакомиться с&nbsp;картинами</button>
           </div>
+        <ul class="set" hidden>
+            <li data-img="assets/img/works/toys-play-1.jpg" data-title="Давай поиграем №1" data-size="35&nbsp;×&nbsp;35&nbsp;см" data-price="20&nbsp;000&nbsp;₽" data-material="Лён, масло"></li>
+            <li data-img="assets/img/works/toys-play-2.jpg" data-title="Давай поиграем №2" data-size="35&nbsp;×&nbsp;35&nbsp;см" data-price="20&nbsp;000&nbsp;₽" data-material="Лён, масло"></li>
+            <li data-img="assets/img/works/toys-play-3.jpg" data-title="Давай поиграем №3" data-size="35&nbsp;×&nbsp;35&nbsp;см" data-price="20&nbsp;000&nbsp;₽" data-material="Лён, масло"></li>
+            <li data-img="assets/img/works/toys-play-4.jpg" data-title="Давай поиграем №4" data-size="35&nbsp;×&nbsp;35&nbsp;см" data-price="20&nbsp;000&nbsp;₽" data-material="Лён, масло"></li>
+          </ul>
         </div>
       </div>
       <div class="work work--center reveal">
-        <div class="item" style="--ar: 1.022" data-size="00&nbsp;×&nbsp;00&nbsp;см">
+        <div class="item" style="--ar: 1.022" data-size="70&nbsp;×&nbsp;70&nbsp;см" data-material="Холст (лён), масло">
           <div class="frame" role="button" tabindex="0" aria-label="Открыть картину">
             <img src="assets/img/works/toys-06.jpg" width="1800" height="1762" alt="Картина из серии «У всех свои игрушки»" loading="lazy" decoding="async">
           </div>
           <div class="caption">
-            <span class="caption__title">У&nbsp;всех свои игрушки</span>
-            <span class="caption__price">00&nbsp;000&nbsp;₽</span>
+            <span class="caption__title">У&nbsp;всех свои игрушки №5</span>
+            <span class="caption__price">60&nbsp;000&nbsp;₽</span>
             <button class="link-button" type="button">Ознакомиться с&nbsp;картиной</button>
           </div>
         </div>
@@ -431,13 +437,20 @@
   <!-- Work info dialog (filled by js/main.js) -->
   <dialog class="dialog" id="work-dialog" aria-labelledby="work-dialog-title">
     <div class="dialog__layout">
-      <img class="dialog__image" id="work-dialog-image" alt="" role="button" tabindex="0" aria-label="Увеличить картину">
+      <div class="dialog__media">
+        <img class="dialog__image" id="work-dialog-image" alt="" role="button" tabindex="0" aria-label="Увеличить картину">
+        <div class="dialog__pager" id="work-dialog-pager" hidden>
+          <button type="button" id="work-dialog-prev" aria-label="Предыдущая работа">←</button>
+          <span id="work-dialog-count"></span>
+          <button type="button" id="work-dialog-next" aria-label="Следующая работа">→</button>
+        </div>
+      </div>
       <div class="dialog__info">
         <h3 class="dialog__title" id="work-dialog-title"></h3>
         <p class="dialog__series" id="work-dialog-series"></p>
         <dl class="specs">
           <div><dt>Размер</dt><dd id="work-dialog-size"></dd></div>
-          <div><dt>Материал</dt><dd>Холст, масло</dd></div>
+          <div><dt>Материал</dt><dd id="work-dialog-material">Холст, масло</dd></div>
           <div><dt>Цена</dt><dd id="work-dialog-price"></dd></div>
         </dl>
         <p class="dialog__hint">Нажмите на&nbsp;картину, чтобы&nbsp;увеличить.</p>
